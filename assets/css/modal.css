@@ -1,0 +1,268 @@
+.win-modal {
+  display: none;
+  position: fixed;
+  z-index: 9;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  /* background-color: rgba(0, 0, 0, 0.8); */
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* .win-modal-content {
+    background-color: #010e16;
+    border: 4px solid #00ff00;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #00ff00, 0 0 20px #00ff00;
+    width: 85% !important;
+    min-width: fit-content;
+    max-width: 500px;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    animation: glow 1.5s ease-in-out infinite alternate;
+    z-index: 10000;
+} */
+
+.win-modal__content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.win-modal__amount {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: min(7vw, 3rem);
+  text-shadow: 0px 1px 0 #000, 1px 2px 0 #000, 0px 1px 0 #000, 0px 0px 0 #000;
+  color: #fff;
+  text-align: center;
+}
+
+.win-modal__image {
+  width: 65vw;
+  max-width: 550px;
+  z-index: 2;
+}
+
+.win-modal__body .wins-container {
+  position: static;
+  width: 60vw;
+  max-width: 520px;
+  height: calc(60vw * 0.19);
+  max-height: 101px;
+  margin-top: 0;
+}
+
+.coin {
+  position: absolute;
+  width: 50px;
+  height: 5cqw;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .coin {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .coin {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+.win-modal-header {
+  color: #00ff00;
+  font-weight: bold;
+  margin-bottom: 30px;
+  font-family: Arial, sans-serif;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.win-modal-header h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.win-modal-header p {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.win-modal-header span {
+  font-size: 58px;
+  display: block;
+  font-weight: 900;
+  margin-top: 15px;
+  letter-spacing: 1px;
+}
+
+#claim-bonus-btn {
+  background-color: transparent;
+  color: #00ff00;
+  border: 2px solid #00ff00;
+  border-radius: 15px;
+  font-size: 36px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  text-shadow: 0 0 5px #00ff00;
+  box-shadow: 0 0 10px #00ff00;
+  display: inline-block; /* Чтобы ссылка вела себя как кнопка */
+}
+
+#claim-bonus-btn:hover {
+  background-color: rgba(0, 255, 0, 0.2);
+  box-shadow: 0 0 15px #00ff00;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+    border-color: rgba(0, 255, 0, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 20px #00ff00, 0 0 40px #00ff00;
+    border-color: rgba(0, 255, 0, 1);
+  }
+  100% {
+    box-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+    border-color: rgba(0, 255, 0, 0.7);
+  }
+}
+
+/* Мобильные устройства - более высокий приоритет */
+@media screen and (max-width: 768px) {
+  .win-modal .win-modal-content {
+    width: 85% !important;
+    max-width: none !important;
+    min-width: auto !important;
+  }
+}
+
+/* Адаптивные стили для мобильных устройств */
+@media (max-width: 767px) {
+  .win-modal-content {
+    width: 85% !important;
+    padding: 20px;
+  }
+}
+
+/* Дополнительные медиа-запросы для мобильных */
+@media screen and (max-width: 768px) {
+  .win-modal-content {
+    width: 85% !important;
+    max-width: none !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .win-modal-content {
+    width: 85% !important;
+    padding: 15px;
+  }
+
+  .win-modal-header h1 {
+    font-size: 28px;
+  }
+
+  .win-modal-header p {
+    font-size: 26px;
+  }
+
+  .win-modal-header span {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  #claim-bonus-btn {
+    font-size: 32px;
+    padding: 8px 16px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.win-modal.show {
+  display: flex;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.win-modal.hide {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+.win-coins-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.win-coins-container.hide {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.win-coin {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  top: -50px;
+  animation: coinFall linear forwards;
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}

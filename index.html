@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, shrink-to-fit=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <title>{{title}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Luckiest+Guy&family=Overpass:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Luckiest+Guy&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Luckiest+Guy&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/css/main.css" />
+  </head>
+  <body>
+   <div class="main-container">
+      <div class="game-container">
+        <div class="plinko-field hide-game" id="plinko-field">
+          <div id="wins-container" class="wins-container">
+            <div class="wins-wrapper">
+              <div class="wins-info {{lang}}">
+                <span class="wins-desc {{lang}}">{{bonusGame}}</span>
+              </div>
+              <div class="wins-result">
+                <span id="wins-display" class="wins-display"></span>
+              </div>
+            </div>
+          </div>
+          <div class="plinko-recieve" id="plinko-recieve">
+            <span class="plinko-recieve__text">{{welcomeBonus}}</span>
+            <span class="plinko-recieve__amount">{{currency}}{{hiddenBonusAmount}}</span>
+            <div class="plinko-recieve__btn-wrapper">
+              <button id="recieve-button" class="plinko-recieve__btn">
+                {{receive}}
+              </button>
+              <img
+                class="game-finale__hand"
+                src="/assets/images/plinko-hand.webp"
+              />
+            </div>
+          </div>
+           <div class="plinko-hole"></div>
+          <div id="plinko-game"></div>
+          <div id="bins-container" class="bins-container"></div>
+
+          <div class="game-controls">
+            <div class="game-button">
+              <button id="bet-button" class="bet-button">{{play}}</button>
+              <img
+                class="game-finale__hand"
+                id="bet-button-hand"
+                src="/assets/images/plinko-hand.webp"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="game-app hide" id="game-app">
+          <div class="game-app__wrapper">
+            <div class="game-app__top">
+              <div class="game-app__search">
+                <div class="revolut-search">
+                  <div class="revolut-search__left">
+                    <div class="revolut-search__user">
+                      <span>PP</span>
+                    </div>
+                  </div>
+                  <div class="revolut-search__bar">
+                    <img class="revolut-search"
+                    src="/assets/images/revolut-search.webp"
+                    />
+                    <span>{{search}}</span>
+                  </div>
+                  <div class="revolut-search__right">
+                    <div class="revolut-search__icon">
+                      <img class="revolut-stats"
+                      src="/assets/images/revolut-stats.webp"
+                      />
+                    </div>                   
+                    <div class="revolut-search__icon">
+                      <img class="revolut-cards"
+                      src="/assets/images/revolut-cards.webp"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="nab-search">
+                  <div class="nab-search__left">
+                    <img
+                      class="nab-search__back"
+                      src="/assets/images/nab-bank-back.webp"
+                    />
+                    <span>{{myCreditCard}}</span>
+                  </div>
+                  <div class="nab-search__right">
+                    <img
+                      class="nab-search__chat"
+                      src="/assets/images/nab-bank-chat.webp"
+                    />
+                    <img
+                      class="nab-search__reverse"
+                      src="/assets/images/nab-bank-reverse.webp"
+                    />
+                  </div>
+                </div>
+                <div class="hana-search">
+                  <div class="hana-search__left">
+                    <div class="hana-user">{{username}}</div>
+                    <div class="hana-report">{{report}}</div>
+                  </div>
+                  <div class="hana-search__right">
+                    <div class="hana-wallet">
+                      <img src="/assets/images/hana-wallet.webp"/>
+                    </div>
+                    <div class="hana-scan">
+                      <img src="/assets/images/hana-scan.webp"/>
+                    </div>
+                    <div class="hana-noti">
+                      <img src="/assets/images/hana-noti.webp"/>
+                    </div>
+                  </div>
+                </div>
+                <div class="royal-search">
+                  <div class="royal-search__left">
+                   <img
+                    class="royal-search-arrow"
+                    src="/assets/images/royal-arrow-left.webp" />
+                    <div class="royal-search-bar">
+                      <img
+                       class="royal-search-icon"
+                       src="/assets/images/royal-search-white.webp" />
+                      <span>{{search}}</span>
+                    </div>
+                  </div>
+                  <div class="royal-search__right">
+                    <img class="royal-faq" src="/assets/images/royal-faq.webp"/>
+                  </div>
+                </div>
+              </div>
+              <div class="game-app__balance">
+                <span class="nab-info">{{balance}}</span>
+                <span class="revolut-info">{{mainPage}} • {{currencyType}}</span>
+                <div class="hana-info">
+                  <div class="hana-info__inner">
+                    <div class="hana-info__left">
+                   <p>{{yourAccount}}</p>
+                  <p>{{depositAndWithdrawal}} {{depositCode}}</p>
+                    </div>
+                    <div class="hana-info__right">
+                      <img src="/assets/images/hana-more.webp"/>
+                    </div>
+                  </div>
+                </div>
+                <span id="app-amount" class="game-app__amount">{{currency}}0</span>
+                <div class="royal-info">
+                  <img class="royal-more" src="/assets/images/royal-more.webp"/>
+                </div>
+                <div class="game-app__accounts">
+                  <span>{{accounts}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="game-app__bottom">
+              <div class="game-app__controls">
+                <div class="revolut-controls">
+                  <div class="revolut-controls__item">
+                    <div class="revolut-controls__icon">
+                      <img
+                        class="revolut-add"
+                        src="/assets/images/revolut-add.webp"
+                      />
+                    </div>
+                    <div class="revolut-controls__text">
+                      <span>{{addMoney}}</span>
+                    </div>
+                  </div>
+                  <div class="revolut-controls__item">
+                    <div class="revolut-controls__icon">
+                      <img
+                        class="revolut-add"
+                        src="/assets/images/revolut-move.webp"
+                      />
+                    </div>
+                    <div class="revolut-controls__text">
+                      <span>{{move}}</span>
+                    </div>
+                  </div>
+                  <div class="revolut-controls__item">
+                    <div class="revolut-controls__icon">
+                      <img
+                        class="revolut-add"
+                        src="/assets/images/revolut-details.webp"
+                      />
+                    </div>
+                    <div class="revolut-controls__text">
+                      <span>{{details}}</span>
+                    </div>
+                  </div>
+                  <div class="revolut-controls__item">
+                    <div class="revolut-controls__icon">
+                      <img
+                        class="revolut-add"
+                        src="/assets/images/revolut-more.webp"
+                      />
+                    </div>
+                    <div class="revolut-controls__text">
+                      <span>{{more}}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="nab-controls">
+                  <div
+                    class="nab-controls__button nab-controls__button--pay"
+                  >
+                    <div class="nab-controls__icon">
+                      <img
+                        class="nab-icon-pay"
+                        src="/assets/images/nab-controls-pay.webp"
+                      />
+                    </div>
+                    <div class="nab-controls__text">{{pay}}</div>
+                  </div>
+                  <div
+                    class="nab-controls__button"
+                  >
+                    <div class="nab-controls__icon">
+                      <img
+                        class="nab-icon-details"
+                        src="/assets/images/nab-controls-details.webp"
+                      />
+                    </div>
+                    <div class="nab-controls__text">{{details}}</div>
+                  </div>
+                  <div
+                    class="nab-controls__button"
+                  >
+                    <div class="nab-controls__icon">
+                      <img
+                        class="nab-icon-statements"
+                        src="/assets/images/nab-controls-statements.webp"
+                      />
+                    </div>
+                    <div class="nab-controls__text">{{statements}}</div>
+                  </div>
+                </div>
+                <div class="royal-controls">
+                  <div class="royal-controls__item">{{transactions}}</div>
+                  <div class="royal-controls__item active">{{details}}</div>
+                </div>
+              </div>
+              <div class="game-app__notifications-wrapper">
+                <div class="game-app__more-wrapper">
+                  <img class="nab-search" src="/assets/images/nab-search.webp" />
+                  <span class="game-app__more">{{seeAll}}</span>
+                  <div class="royal-more">
+
+                      <span>{{recent}}</span>
+
+
+                      <img class="royal-more-icon" src="/assets/images/royal-search-blue.webp" />
+
+                  </div>
+                </div>
+              <div class="game-app__notifications" id="app-notifications">
+                <div class="game-app__notification">
+                  <div class="left">
+                    <div class="game-app__notification-logo">
+                      <img src="/assets/images/plinko-small.webp" />
+                    </div>
+                    <div class="game-app__notification-info">
+                      <span>Plinko</span>
+                      <span class="game-app__date">{{today}}, 9:18</span>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <span>{{partPaymentAmount}}{{currency}}</span>
+                  </div>
+                </div>
+                <div class="game-app__notification">
+                  <div class="left">
+                    <div class="game-app__notification-logo">
+                      <img src="/assets/images/plinko-small.webp" />
+                    </div>
+                    <div class="game-app__notification-info">
+                      <span>Plinko</span>
+                      <span class="game-app__date">{{today}}, 9:17</span>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <span>{{partPaymentAmount}}{{currency}}</span>
+                  </div>
+                </div>
+                <div class="game-app__notification">
+                  <div class="left">
+                    <div class="game-app__notification-logo">
+                      <img src="/assets/images/plinko-small.webp" />
+                    </div>
+                    <div class="game-app__notification-info">
+                      <span>Plinko</span>
+                      <span class="game-app__date">{{today}}, 9:17</span>
+                    </div>
+                  </div>
+                  <div class="right">
+                    <span>{{partPaymentAmount}}{{currency}}</span>
+                  </div>
+                </div>
+              </div>
+              </div>
+            </div>
+            <div class="game-app__nav">
+              <div class="revolut-nav">
+                <div class="revolut-nav__item home">
+                  <div class="revolut-nav__icon">
+                    <img class="revolut-home" src="/assets/images/revolut-home.webp" />
+                  </div>
+                  <div class="revolut-nav__text">
+                    <span>{{home}}</span>
+                  </div>
+                </div>
+                <div class="revolut-nav__item">
+                  <div class="revolut-nav__icon">
+                    <img class="revolut-invest" src="/assets/images/revolut-invest.webp" />
+                  </div>
+                  <div class="revolut-nav__text">
+                    <span>{{invest}}</span>
+                  </div>
+                </div>
+                <div class="revolut-nav__item">
+                  <div class="revolut-nav__icon">
+                    <img class="revolut-payments" src="/assets/images/revolut-payments.webp" />
+                  </div>
+                  <div class="revolut-nav__text">
+                    <span>{{payments}}</span>
+                  </div>
+                </div>
+                <div class="revolut-nav__item">
+                  <div class="revolut-nav__icon">
+                    <img class="revolut-crypto" src="/assets/images/revolut-crypto.webp" />
+                  </div>
+                  <div class="revolut-nav__text">
+                    <span>{{crypto}}</span>
+                  </div>
+                </div>
+                <div class="revolut-nav__item">
+                  <div class="revolut-nav__icon">
+                    <img class="revolut-rev" src="/assets/images/revolut-rev.webp" />
+                  </div>
+                  <div class="revolut-nav__text">
+                    <span>Rev{{points}}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="nab-nav">
+                <div class="nab-nav__element accounts">
+                   <img
+                        class="nab-nav__element-img accounts"
+                        src="/assets/images/nab-nav-accounts.webp"
+                      />
+                  <span class="nab-nav__element-text">
+                    {{accounts}}
+                  </span>
+                </div>
+                <div class="nab-nav__element">
+                   <img
+                        class="nab-nav__element-img transfer"
+                        src="/assets/images/nab-nav-transfer.webp"
+                      />
+                  <span class="nab-nav__element-text">
+                    {{transferPay}}
+                  </span>
+                </div>
+                <div class="nab-nav__element cards">
+                   <img
+                        class="nab-nav__element-img cards"
+                        src="/assets/images/nab-nav-cards.webp"
+                      />
+                  <span class="nab-nav__element-text">
+                    {{cards}}
+                  </span>
+                </div>
+                <div class="nab-nav__element more">
+                   <img
+                        class="nab-nav__element-img more"
+                        src="/assets/images/nab-nav-more.webp"
+                      />
+                  <span class="nab-nav__element-text">
+                    {{more}}
+                  </span>
+                </div>
+              </div>
+              <div class="hana-nav">
+                <div class="hana-nav__item home">
+                  <img
+                        class="hana-nav__item-img home"
+                        src="/assets/images/hana-home.webp"
+                      />
+                      <span class="hana-nav__item-text">
+                        {{home}}
+                      </span>
+                </div>
+                <div class="hana-nav__item shop">
+                  <img
+                        class="hana-nav__item-img shop"
+                        src="/assets/images/hana-shop.webp"
+                      />
+                      <span class="hana-nav__item-text">
+                        {{shop}}
+                      </span>
+                </div>
+                <div class="hana-nav__item assets">
+                  <img
+                        class="hana-nav__item-img assets"
+                        src="/assets/images/hana-assets.webp"
+                      />
+                      <span class="hana-nav__item-text">
+                        {{assets}}
+                      </span>
+                </div>
+                <div class="hana-nav__item pay">
+                  <img
+                        class="hana-nav__item-img pay"
+                        src="/assets/images/hana-pay.webp"
+                      />
+                      <span class="hana-nav__item-text">
+                        {{pay}}
+                      </span>
+                </div>
+                <div class="hana-nav__item menu">
+                  <img
+                        class="hana-nav__item-img menu"
+                        src="/assets/images/hana-menu.webp"
+                      />
+                      <span class="hana-nav__item-text">
+                        {{menu}}
+                      </span>
+                </div>
+              </div>
+              <div class="royal-nav">
+                <div class="royal-nav__inner">
+                <div class="royal-nav__left">
+                  <div class="royal-nav__item home">
+                    <img src="/assets/images/royal-home.webp" />
+                    <span>{{home}}</span>
+                  </div>
+                  <div class="royal-nav__item accounts">
+                    <img src="/assets/images/royal-accounts.webp" />
+                    <span>{{accounts}}</span>
+                  </div>
+                </div>
+                <div class="royal-nav__right">
+                  <div class="royal-nav__item move">
+                    <img src="/assets/images/royal-move.webp" />
+                    <span>{{move}}</span>
+                  </div>
+                  <div class="royal-nav__item more">
+                    <img src="/assets/images/royal-moree.webp" />
+                    <span>{{more}}</span>
+                  </div>
+                </div>
+                </div>
+                <div class="royal-nav__arrow">
+                  <div class="royal-nav__arrow-inner">
+                    <img class="royal-arrow-up" src="/assets/images/royal-arrow-up.webp" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="game-finale hide" id="game-finale">
+          <div class="game-finale__wrapper">
+            <div class="game-finale__logo">
+              <img src="/assets/images/plinko-logo.webp" />
+            </div>
+            <div class="game-finale__text">
+              <h1 class="game-finale__title">
+                <span class="game-finale__title-word">{{bonus}}</span>
+                <span class="game-finale__title-win">{{currency}}{{hiddenBonusAmount}}+250</span>
+                <span>{{freeSpins}}</span>
+              </h1>
+            </div>
+            <div class="game-finale__install">
+              <a
+                class="game-finale__button {{lang}}"
+                onclick="FbPlayableAd.onCTAClick()"
+              >
+                {{install}}
+              </a>
+              <img
+                class="game-finale__hand"
+                src="/assets/images/plinko-hand.webp"
+              />
+            </div>
+          </div>
+          <div class="game-finale__background {{lang}}"></div>
+        </div>
+        <div class="game-left-controls"></div>
+      </div>
+      <div class="game-push" id="game-push">
+        <div class="game-push__wrapper">
+          <div class="game-push__inner">
+            <div class="game-push__inner-left">
+              <div class="game-push__inner-logo">
+                <img class="nab-logo" src="/assets/images/nab-logo.webp" />
+                <img class="royal-logo" src="/assets/images/royal-logo.webp" />
+                <img class="revolut-logo" src="/assets/images/revolut-logo.webp" />
+                <img class="hana-logo" src="/assets/images/hana-logo.webp" />
+              </div>
+              <div class="game-push__inner-text">
+              <p class="game-push__inner-header">{{payment}}</p>
+              <span>{{recieved}} {{currency}}{{totalPaymentAmount}} {{from}}</span>
+              <span class="game-push__inner-title">{{title}}</span>
+                </div>
+              </div>
+              <div class="game-push__inner-right">
+                <div class="game-push__inner-date {{lang}}">{{now}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="win-coins-container hide" id="coinsContainer"></div>
+    </div>
+
+    <!-- Win modal -->
+    <div id="win-modal" class="win-modal">
+      <div class="win-modal__content" id="win-modal-content">
+        <div class="win-modal__image">
+          <img src="/assets/images/big-win.webp" />
+        </div>
+        <div class="win-modal__body">
+          <div class="wins-container">
+            <div class="wins-wrapper">
+              <span id="win-amount" class="win-modal__amount"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="assets/js/index.js"></script>
+  </body>
+</html>
